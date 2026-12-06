@@ -78,7 +78,7 @@ Gerencie os **apps** pela aba **Apps** do painel (cada app tem suas credenciais 
 | `ADMIN_PASSWORD` | Senha do painel. Vazio = painel **sem** autenticação (apenas dev) |
 | `SESSION_SECRET` | Segredo HMAC (state OAuth + sessão + assinatura). Defina em produção |
 | `BRAND_NAME` | Nome de marca do painel |
-| `META_API_VERSION` | Versão padrão da Graph API ao criar apps |
+| `META_API_VERSION` | Versão padrão da Graph API ao criar apps (padrão atual: `v27.0`) |
 | `FORWARD_TIMEOUT_MS` | Timeout do encaminhamento (padrão 10000) |
 | `SOURCE_URL` | URL do repositório público exibida no rodapé (AGPL §13) |
 | `META_APP_*`, `INSTAGRAM_APP_*`, `WEBHOOK_VERIFY_TOKEN` | **Seed opcional** de um app no primeiro boot (só se `META_APP_ID` estiver setado e não houver apps) |

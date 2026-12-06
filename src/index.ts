@@ -36,6 +36,7 @@ import {
   ADMIN_PASSWORD,
   WEBHOOK_DEBUG_LOG,
   DEFAULT_API_VERSION,
+  normalizeApiVersion,
   FORWARD_TIMEOUT_MS,
   getBrand,
   getGlobalPublicConfig,
@@ -240,7 +241,7 @@ app.post("/api/apps", apiLimiter, requireAdmin, (req: Request, res: Response) =>
     name,
     appId,
     appSecret: typeof b.appSecret === "string" ? b.appSecret.trim() : "",
-    apiVersion: (typeof b.apiVersion === "string" && b.apiVersion.trim()) || DEFAULT_API_VERSION,
+    apiVersion: normalizeApiVersion(typeof b.apiVersion === "string" ? b.apiVersion : DEFAULT_API_VERSION),
     wabaConfigId: typeof b.wabaConfigId === "string" ? b.wabaConfigId.trim() : "",
     messengerConfigId: typeof b.messengerConfigId === "string" ? b.messengerConfigId.trim() : "",
     instagramAppId: typeof b.instagramAppId === "string" ? b.instagramAppId.trim() : "",
@@ -266,7 +267,7 @@ app.put("/api/apps/:id", apiLimiter, requireAdmin, (req: Request, res: Response)
   const patch: Partial<MetaApp> = {};
   if (typeof b.name === "string" && b.name.trim()) patch.name = b.name.trim();
   if (typeof b.appId === "string" && b.appId.trim()) patch.appId = b.appId.trim();
-  if (typeof b.apiVersion === "string") patch.apiVersion = b.apiVersion.trim() || DEFAULT_API_VERSION;
+  if (typeof b.apiVersion === "string") patch.apiVersion = normalizeApiVersion(b.apiVersion);
   if (typeof b.wabaConfigId === "string") patch.wabaConfigId = b.wabaConfigId.trim();
   if (typeof b.messengerConfigId === "string") patch.messengerConfigId = b.messengerConfigId.trim();
   if (typeof b.instagramAppId === "string") patch.instagramAppId = b.instagramAppId.trim();

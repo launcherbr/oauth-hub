@@ -36,7 +36,15 @@ export const PORT = Number(env("PORT")) || 3300;
 export const PUBLIC_URL = (env("PUBLIC_URL") || `http://localhost:${PORT}`).replace(/\/$/, "");
 export const ADMIN_PASSWORD = env("ADMIN_PASSWORD");
 export const WEBHOOK_DEBUG_LOG = /^(1|true|yes|on)$/i.test(env("WEBHOOK_DEBUG_LOG"));
-export const DEFAULT_API_VERSION = env("META_API_VERSION") || "v23.0";
+
+export function normalizeApiVersion(value: unknown, fallback = "v27.0"): string {
+  const raw = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (/^v\d+\.\d+$/.test(raw)) return raw;
+  if (/^\d+$/.test(raw)) return `v${raw}.0`;
+  return fallback;
+}
+
+export const DEFAULT_API_VERSION = normalizeApiVersion(env("META_API_VERSION") || "v27.0");
 export const FORWARD_TIMEOUT_MS = Math.max(2000, Number(env("FORWARD_TIMEOUT_MS")) || 10000);
 
 // AGPL-3.0 §13: remote users must be able to obtain the Corresponding Source.
