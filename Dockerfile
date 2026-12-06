@@ -6,7 +6,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ─── Stage 1: build ──────────────────────────────────────────────────────────
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 
 # Instala TODAS as dependências (inclui devDependencies, necessárias p/ o tsc).
@@ -19,7 +19,7 @@ COPY src ./src
 RUN npm run build
 
 # ─── Stage 2: runtime ────────────────────────────────────────────────────────
-FROM node:22-alpine AS runtime
+FROM node:24-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 
@@ -44,7 +44,7 @@ EXPOSE 3300
 # Roda como usuário não-root.
 USER node
 
-# Healthcheck no endpoint /health (respeita a env PORT; usa o fetch nativo do Node 22).
+# Healthcheck no endpoint /health (respeita a env PORT; usa o fetch nativo do Node 24).
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3300)+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 

@@ -28,7 +28,7 @@ Não valida licença e não depende de nenhum backend externo. Guarda os apps, c
 
 ## Requisitos & instalação
 
-- Node.js 18+ (usa `fetch` e `crypto` nativos).
+- Node.js 24+ (usa `fetch` e `crypto` nativos).
 
 ```bash
 git clone https://github.com/launcherbr/oauth-hub.git && cd oauth-hub
