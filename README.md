@@ -31,7 +31,7 @@ Não valida licença e não depende de nenhum backend externo. Guarda os apps, c
 - Node.js 18+ (usa `fetch` e `crypto` nativos).
 
 ```bash
-git clone https://github.com/launchertecnologia/oauth-hub.git && cd oauth-hub
+git clone https://github.com/launcherbr/oauth-hub.git && cd oauth-hub
 
 npm install
 cp .env.example .env   # opcional — dá para configurar tudo pelo painel

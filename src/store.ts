@@ -1,5 +1,5 @@
 // oauth-hub — Standalone whitelabel hub for Meta channels.
-// Copyright (C) 2026 Launcher Tecnologia (hubapp.pro.br)
+// Copyright (C) 2026 Launcher Tech
 // Based on oauth-hub-zdg by Comunidade ZDG (https://github.com/pedroherpeto/oauth-hub-zdg)
 //
 // This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
-// Source: https://github.com/launchertecnologia/oauth-hub
+// Source: https://github.com/launcherbr/oauth-hub
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Tiny file-backed JSON stores (no database dependency).
