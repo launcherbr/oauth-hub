@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "HubApp — Hub de canais Meta (WhatsApp Business, Messenger, Instagram). Autenticação OAuth, recebimento de webhooks e roteamento para outros sistemas.",
   "license": "AGPL-3.0-only",
-  "author": "HubApp",
-  "homepage": "https://hubapp.pro.br",
+  "author": "Launcher",
+  "homepage": "https://launcher.com.br",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/launcherbr/oauth-hub.git"
